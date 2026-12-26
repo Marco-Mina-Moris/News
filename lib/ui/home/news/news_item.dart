@@ -1,6 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import '../../../model/NewsResponse.dart';
+import '../../../sample/sample_data.dart';
+import '../../../sample/sample_picture.dart';
 import '../../../utils/app_colors.dart';
 import '../../../utils/app_styles.dart';
 
@@ -26,17 +28,21 @@ class NewsItem extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(16),
-            child: CachedNetworkImage(
-              width: double.infinity,
-              height: height * 0.25,
-              fit: BoxFit.fill,
-              imageUrl: news.urlToImage ?? '',
-              placeholder: (context, url) => const Center(
-                  child: CircularProgressIndicator(
-                color: AppColors.greyColor,
-              )),
-              errorWidget: (context, url, error) => const Icon(Icons.error),
-            ),
+            child: useSampleData
+                ? SamplePicture(
+                    reference: news.urlToImage!, height: height * 0.25)
+                : CachedNetworkImage(
+                    width: double.infinity,
+                    height: height * 0.25,
+                    fit: BoxFit.fill,
+                    imageUrl: news.urlToImage ?? '',
+                    placeholder: (context, url) => const Center(
+                        child: CircularProgressIndicator(
+                      color: AppColors.greyColor,
+                    )),
+                    errorWidget: (context, url, error) =>
+                        const Icon(Icons.error),
+                  ),
           ),
           SizedBox(
             height: height * 0.02,
