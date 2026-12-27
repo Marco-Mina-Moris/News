@@ -39,7 +39,10 @@ class _SourceTabWidgetState extends State<SourceTabWidget> {
                           selectedIndex == widget.sourcesList.indexOf(source));
                 }).toList()),
             Expanded(
-                child: NewsWidget(source: widget.sourcesList[selectedIndex]))
+                // The key makes each source load its own articles; without it the first source's stay on screen.
+                child: NewsWidget(
+                    key: ValueKey(widget.sourcesList[selectedIndex].id),
+                    source: widget.sourcesList[selectedIndex]))
           ],
         ));
   }
